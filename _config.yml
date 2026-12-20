@@ -1,2 +1,13 @@
 title: mehmetcy
-theme: jekyll-theme-hacker
+author: mehmetcy
+description: "Elektrik-Elektronik mühendisi. Araştırma, elektronik ve otomobiller üzerine kişisel not defteri."
+lang: tr
+github_username: mehmetcy
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+
+exclude:
+  - README.md

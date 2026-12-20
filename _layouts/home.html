@@ -1,0 +1,57 @@
+---
+layout: default
+---
+<section class="hero" id="hakkinda">
+  <div class="start-lights" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+  <div class="hero-badge mono"><span class="pulse"></span> LIGHTS OUT · kişisel not defteri</div>
+  <h1 class="hero-title">
+    <span class="hero-small">Merhaba, ben</span>
+    <span class="hero-name">{{ site.author }}</span>
+  </h1>
+  <div class="hero-text">
+    {{ content }}
+  </div>
+  <div class="tags">
+    <span class="tag"><b>01</b> Elektrik-Elektronik</span>
+    <span class="tag"><b>02</b> Araştırma</span>
+    <span class="tag"><b>03</b> Otomobil &amp; Motorsporu</span>
+  </div>
+</section>
+
+<section class="posts" id="yazilar">
+  <div class="section-head">
+    <h2><span class="flag" aria-hidden="true"></span>Sıralama</h2>
+    <span class="mono muted">{{ site.posts | size }} TUR</span>
+  </div>
+
+  {% if site.posts.size > 0 %}
+  <div class="timing-head mono" aria-hidden="true">
+    <span>POS</span><span>YAZI</span><span class="th-right">SÜRE</span>
+  </div>
+  <div class="post-list">
+    {% for post in site.posts %}
+    {% assign words = post.content | strip_html | number_of_words %}
+    {% assign minutes = words | divided_by: 200 | at_least: 1 %}
+    <a class="post-card" href="{{ post.url | relative_url }}">
+      <span class="pos">P{{ forloop.index }}</span>
+      <span class="post-body">
+        <span class="post-meta mono">
+          <time datetime="{{ post.date | date_to_xmlschema }}">{% include date-tr.html date=post.date %}</time>
+        </span>
+        <span class="post-title">{{ post.title }}</span>
+        <span class="post-excerpt">{{ post.excerpt | strip_html | strip_newlines | truncate: 160 }}</span>
+      </span>
+      <span class="lap mono">
+        <span class="lap-time">{{ minutes }}:00</span>
+        <span class="lap-label">dk okuma</span>
+        <span class="sectors" aria-hidden="true"><i class="s-purple"></i><i class="s-green"></i><i class="s-yellow"></i></span>
+      </span>
+    </a>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="muted">Henüz yazı yok — formasyon turundayız.</p>
+  {% endif %}
+</section>

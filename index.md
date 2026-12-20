@@ -1,24 +1,7 @@
 ---
-layout: default
+layout: home
 title: Anasayfa
 ---
 
-# Intro
-
-Elektrik-Elektronik mühendisi, araştırmayı sever, otomobillerle ilgilenir.
+Elektrik-Elektronik mühendisiyim; araştırmayı severim, otomobillerle ilgilenirim.
 Burası benim kişisel not defterim. Yazı içeriklerinin doğruluk garantisi yoktur.
-
----
-
-# YAZILAR
-
-{% for post in site.posts %}
-
-## [{{ post.title }}]({{ post.url }})
-
-**Yazan:** {{ site.author }}
-
-{{ post.excerpt }}
-
----
-{% endfor %}

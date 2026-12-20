@@ -1,0 +1,41 @@
+---
+layout: default
+---
+{% assign words = content | strip_html | number_of_words %}
+{% assign minutes = words | divided_by: 200 | at_least: 1 %}
+<div class="progress" aria-hidden="true"><div class="progress-bar"></div></div>
+
+<article class="article">
+  <a class="back-link mono" href="{{ '/' | relative_url }}#yazilar">← PIT LANE · tüm yazılar</a>
+
+  <header class="article-header">
+    <h1 class="article-title">{{ page.title }}</h1>
+    <div class="telemetry mono">
+      <div><span>PİLOT</span><b>{{ page.author | default: site.author }}</b></div>
+      <div><span>TARİH</span><b>{% include date-tr.html date=page.date %}</b></div>
+      <div><span>TUR SÜRESİ</span><b>{{ minutes }} dk</b></div>
+    </div>
+  </header>
+
+  <div class="prose">
+    {{ content }}
+  </div>
+
+  <footer class="article-footer">
+    <p class="note">🏁 Yazı içeriklerinin doğruluk garantisi yoktur.</p>
+    <nav class="post-nav">
+      {% if page.previous %}
+      <a class="post-nav-item" href="{{ page.previous.url | relative_url }}">
+        <span class="mono muted">← önceki tur</span>
+        <span>{{ page.previous.title }}</span>
+      </a>
+      {% else %}<span></span>{% endif %}
+      {% if page.next %}
+      <a class="post-nav-item next" href="{{ page.next.url | relative_url }}">
+        <span class="mono muted">sonraki tur →</span>
+        <span>{{ page.next.title }}</span>
+      </a>
+      {% endif %}
+    </nav>
+  </footer>
+</article>
