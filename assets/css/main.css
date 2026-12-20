@@ -178,12 +178,8 @@ main.container { flex: 1; }
 }
 
 .hero-title { margin: 22px 0 20px; font-family: var(--font-display); line-height: .9; }
-.hero-small {
-  display: block; font-weight: 700; font-style: italic; text-transform: uppercase;
-  font-size: clamp(1.4rem, 3.5vw, 1.9rem); letter-spacing: .04em; color: var(--text-soft);
-}
 .hero-name {
-  display: inline-block; margin-top: 4px;
+  display: inline-block;
   font-weight: 900; font-style: italic; text-transform: uppercase;
   font-size: clamp(3.6rem, 13vw, 7.2rem); letter-spacing: -.01em;
   background: linear-gradient(100deg, var(--text) 0 55%, var(--red) 55%);
